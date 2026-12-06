@@ -1,0 +1,60 @@
+:root { --bg:#0b1020; --panel:rgba(26,34,54,.82); --line:#2c3a5e; --fg:#e9eefb; --muted:#93a3c6;
+        --accent:#6d9bff; --ok:#43cf8b; --warn:#e8b055; --bad:#ef6b6b; }
+* { box-sizing:border-box; }
+body { margin:0; font:15px/1.5 system-ui,sans-serif; color:var(--fg); min-height:100vh;
+       background:
+         radial-gradient(1100px 500px at 85% -10%, rgba(109,155,255,.16), transparent 60%),
+         radial-gradient(900px 480px at -10% 20%, rgba(67,207,139,.10), transparent 55%),
+         radial-gradient(700px 600px at 50% 110%, rgba(140,90,255,.12), transparent 60%),
+         linear-gradient(160deg, #0b1020 0%, #101832 55%, #0b1020 100%);
+       background-attachment: fixed; }
+#topbar { display:flex; align-items:center; gap:18px; padding:10px 18px;
+          background:rgba(13,18,34,.75); backdrop-filter: blur(10px);
+          border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
+.brand { font-weight:700; background:linear-gradient(90deg,#6d9bff,#43cf8b);
+         -webkit-background-clip:text; background-clip:text; color:transparent; }
+#nav { display:flex; gap:12px; flex:1; }
+#nav a { color:var(--muted); text-decoration:none; padding:4px 10px; border-radius:8px; }
+#nav a.active, #nav a:hover { color:var(--fg); background:rgba(109,155,255,.12); }
+#who { color:var(--muted); font-size:13px; }
+main { max-width:1050px; margin:24px auto; padding:0 16px; }
+h1 { font-size:22px; } h2 { font-size:17px; margin-top:28px; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:12px;
+         padding:16px 18px; margin-bottom:14px;
+         box-shadow:0 8px 24px rgba(0,0,0,.35); backdrop-filter: blur(8px); }
+label { display:block; margin:10px 0 3px; color:var(--muted); font-size:13px; }
+input, textarea, select { width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line);
+        background:rgba(10,15,30,.7); color:var(--fg); font:inherit; transition:border-color .15s; }
+input:focus, textarea:focus, select:focus { border-color:var(--accent); outline:none; }
+textarea { min-height:64px; }
+button { padding:8px 14px; border-radius:8px; border:1px solid var(--line);
+         background:linear-gradient(180deg,#263254,#1d2740);
+         color:var(--fg); font:inherit; cursor:pointer; margin-top:10px; transition:all .15s; }
+button:hover { border-color:var(--accent); transform:translateY(-1px); }
+button.primary { background:linear-gradient(180deg,#6d9bff,#4f7ef0); border-color:#6d9bff; color:#fff; }
+button.small { padding:3px 9px; font-size:13px; margin:2px 4px 2px 0; }
+button:disabled { opacity:.5; cursor:default; }
+table { width:100%; border-collapse:collapse; margin-top:8px; font-size:14px; }
+th, td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-weight:600; }
+tr:hover td { background:rgba(109,155,255,.05); }
+.badge { display:inline-block; padding:1px 8px; border-radius:20px; font-size:12px; border:1px solid var(--line); }
+.badge.S { color:var(--accent); } .badge.O { color:var(--warn); }
+.badge.T { color:#c98df0; } .badge.Y { color:var(--ok); }
+.badge.approved { color:var(--ok); } .badge.rejected { color:var(--bad); } .badge.proposed { color:var(--warn); }
+.badge.open { color:var(--warn); } .badge.resolved { color:var(--ok); }
+.muted { color:var(--muted); } .err { color:var(--bad); margin-top:8px; }
+.ok { color:var(--ok); } .row { display:flex; gap:12px; flex-wrap:wrap; }
+.row > * { flex:1; min-width:220px; }
+pre { background:rgba(8,12,24,.8); border:1px solid var(--line); border-radius:8px; padding:12px;
+      overflow:auto; font-size:13px; }
+.stages { display:flex; gap:6px; flex-wrap:wrap; margin:12px 0; }
+.stages span { padding:3px 10px; border-radius:20px; border:1px solid var(--line); font-size:13px; color:var(--muted); }
+.stages span.here { border-color:var(--accent); color:var(--fg); background:rgba(109,155,255,.12); }
+.stages span.done { color:var(--ok); }
+svg.erd { width:100%; background:rgba(8,12,24,.6); border:1px solid var(--line); border-radius:12px; }
+svg.erd rect.node { fill:#1c2640; stroke:var(--accent); rx:8; }
+svg.erd text { fill:var(--fg); font-size:12px; }
+svg.erd text.attrs { fill:var(--muted); font-size:11px; }
+svg.erd line { stroke:var(--muted); }
+svg.erd text.edge { fill:var(--warn); font-size:11px; }

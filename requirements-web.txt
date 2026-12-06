@@ -1,0 +1,4 @@
+# Optional: only needed for the web app (dba_web). The CLI needs nothing.
+fastapi>=0.110
+uvicorn>=0.29
+httpx>=0.27   # test client (tests_web)
